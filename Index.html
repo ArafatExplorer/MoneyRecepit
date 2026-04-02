@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Technology - Secure Pre-Order System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Inter:wght@400;700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="admin-wrap">
+        <div class="sidebar">
+            <h2>Pre-Order Entry</h2>
+            <div class="form-group"><label>Customer Name</label><input type="text" id="in_name" placeholder="Name"></div>
+            <div class="form-group"><label>Mobile</label><input type="text" id="in_mobile" placeholder="01XXXXXXXXX"></div>
+            <div class="form-group"><label>Product Description</label><textarea id="in_prod" placeholder="Model, Specs..."></textarea></div>
+            <div style="display:flex; gap:10px;">
+                <div class="form-group" style="flex:1;"><label>Qty</label><input type="number" id="in_qty" value="1"></div>
+                <div class="form-group" style="flex:2;"><label>Payment Mode</label>
+                    <select id="in_mode">
+                        <option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Card</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><label>Advance Amount (Tk)</label><input type="number" id="in_amount" placeholder="0.00"></div>
+            <div class="form-group"><label>Transaction Note</label><input type="text" id="in_trx_note" placeholder="Ref No / Trx ID"></div>
+            <button class="btn-save" onclick="saveData()">Save & Export PDF</button>
+        </div>
+
+        <div class="main-panel">
+            <h2>Booking History</h2>
+            <table class="history-table">
+                <thead><tr><th>Date</th><th>Order ID</th><th>Customer</th><th>Advance</th><th>Action</th></tr></thead>
+                <tbody id="list-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="receipt-capture">
+        <div class="r-header">
+            <div class="r-logo">
+                <h1>Real <span style="color:black; font-size: 36px; font-style: normal;">Technology</span></h1>
+                <p style="margin:0; font-weight:bold;">A Home of Trust</p>
+            </div>
+            <div style="text-align:right;">
+                <strong style="font-size: 26px;">Real Technology</strong><br>
+                Hotline : 01813172860, 01731488585<br>
+                E-mail : realtechnology2007@gmail.com
+            </div>
+        </div>
+        <div class="r-address">Shop No - 439 (4th Floor), Sanmar Ocean City, Nasirabad, Chittagong, Bangladesh</div>
+        <div class="r-title">MONEY RECEIPT - CUSTOMER COPY</div>
+        
+        <div class="r-info-grid">
+            <div class="barcode-area">
+                <span class="r-barcode" id="pdf_bc"></span>
+                <span id="pdf_on_sub" style="font-size:12px; font-weight:bold;"></span>
+                <div style="margin-top:25px; text-align: left;">
+                    <strong id="pdf_name" style="font-size:20px; text-transform: uppercase;"></strong><br>
+                    Mobile: <span id="pdf_mob"></span>
+                </div>
+            </div>
+            <table class="mini-table">
+                <tr><td class="bg-gray">Receipt Date</td><td id="pdf_date"></td></tr>
+                <tr><td class="bg-gray">Order No</td><td id="pdf_on_val"></td></tr>
+                <tr><td class="bg-gray">Invoice Type</td><td>Pre-Order Sale</td></tr>
+                <tr><td class="bg-gray">Total Advance</td><td id="pdf_total_bold" style="font-weight:bold;"></td></tr>
+            </table>
+        </div>
+
+        <div class="section-header">Product Information</div>
+        <table class="main-table">
+            <thead><tr><th style="text-align:left; width:80%;">Item Description</th><th>Qty</th></tr></thead>
+            <tbody><tr><td id="pdf_p_desc" style="text-align:left; white-space: pre-line; font-weight: bold;"></td><td id="pdf_p_qty" style="font-weight: bold; font-size: 18px;"></td></tr></tbody>
+        </table>
+
+        <div class="section-header">Payment & Transaction Summary</div>
+        <table class="main-table">
+            <thead><tr><th>Payment Date</th><th>Amount Paid</th><th>Mode</th><th>Transaction Note</th></tr></thead>
+            <tbody><tr><td id="pdf_pay_date"></td><td id="pdf_pay_amt" style="font-weight:bold;"></td><td id="pdf_pay_mode"></td><td id="pdf_trx_note_val"></td></tr></tbody>
+        </table>
+
+        <div class="footer-wrap">
+            <div class="words-line" id="pdf_words"></div>
+            <div class="sig-row">
+                <div class="sig-box"><div class="sig-line">Customer's Signature</div></div>
+                <div class="sig-box">
+                    <div class="sig-font">Arafat</div>
+                    <div class="sig-line">Signature of Authorization</div>
+                </div>
+            </div>
+            <div class="brands-footer">
+                <span>Nikon</span><span>Canon</span><span>FUJIFILM</span><span>SONY</span><span>VILTROX</span><span>DJI</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

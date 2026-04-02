@@ -1,0 +1,87 @@
+:root { --brand-red: #d32f2f; --border: #000; }
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: #f0f2f5; 
+    margin: 0; 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+}
+
+.admin-wrap { display: flex; gap: 20px; width: 100%; max-width: 1200px; margin-bottom: 40px; }
+
+.sidebar { 
+    width: 380px; background: white; padding: 20px; 
+    border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); height: fit-content; 
+}
+
+.main-panel { 
+    flex: 1; background: white; padding: 20px; 
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+}
+
+h2 { margin-top: 0; color: var(--brand-red); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+.form-group { margin-bottom: 12px; }
+
+label { 
+    display: block; font-size: 11px; font-weight: 700; color: #555; 
+    margin-bottom: 4px; text-transform: uppercase; 
+}
+
+input, select, textarea { 
+    width: 100%; padding: 10px; border: 1px solid #ddd; 
+    border-radius: 6px; box-sizing: border-box; font-family: inherit; 
+}
+
+.btn-save { 
+    width: 100%; padding: 14px; background: var(--brand-red); color: white; 
+    border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px; 
+}
+
+.history-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.history-table th { text-align: left; background: #f8f9fa; padding: 12px; font-size: 12px; }
+.history-table td { padding: 12px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+
+.btn-pdf { background: #2e7d32; padding: 6px 10px; border-radius: 4px; color: white; border: none; cursor: pointer; font-size: 11px; margin-right: 5px;}
+.btn-del { background: #666; padding: 6px 10px; border-radius: 4px; color: white; border: none; cursor: pointer; font-size: 11px; }
+
+/* RECEIPT RENDER STYLES */
+#receipt-capture { 
+    width: 794px; min-height: 1123px; background: #fff; padding: 50px; 
+    position: absolute; left: -9999px; box-sizing: border-box; display: flex; flex-direction: column;
+}
+
+.r-header { display: flex; justify-content: space-between; border-bottom: 3px solid var(--border); padding-bottom: 15px; }
+.r-logo h1 { color: var(--brand-red); margin: 0; font-size: 52px; font-style: italic; font-weight: 900; }
+.r-address { text-align: center; font-weight: bold; font-size: 14px; padding: 10px; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
+.r-title { text-align: center; font-size: 26px; font-weight: 900; margin: 20px 0; letter-spacing: 1px; text-decoration: underline; }
+
+.r-info-grid { display: flex; justify-content: space-between; margin-bottom: 30px; }
+.barcode-area { width: 200px; text-align: center; }
+.r-barcode { font-family: 'Libre Barcode 39'; font-size: 42px; line-height: 1; margin: 0; display: block; }
+
+.mini-table { border-collapse: collapse; width: 55%; }
+.mini-table td { border: 1px solid var(--border); padding: 8px 12px; font-size: 14px; }
+.bg-gray { background: #f2f2f2; font-weight: bold; }
+
+.section-header { 
+    font-weight: 900; font-size: 15px; margin: 25px 0 10px 0; 
+    text-transform: uppercase; border-left: 5px solid var(--brand-red); padding-left: 10px; 
+}
+
+.main-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.main-table th, .main-table td { border: 1px solid var(--border); padding: 12px; text-align: center; font-size: 14px; }
+.main-table th { background: #eee; }
+
+.footer-wrap { margin-top: auto; padding-bottom: 40px; }
+.words-line { font-weight: bold; font-style: italic; font-size: 15px; margin-bottom: 60px; }
+
+.sig-row { display: flex; justify-content: space-between; align-items: flex-end; }
+.sig-box { text-align: center; width: 220px; }
+.sig-font { font-family: 'Dancing Script', cursive; font-size: 32px; color: #1a237e; margin-bottom: -5px; }
+.sig-line { border-top: 2px solid #000; padding-top: 5px; font-weight: 900; font-size: 13px; }
+
+.brands-footer { display: flex; justify-content: space-around; font-weight: 900; font-size: 22px; opacity: 0.2; margin-top: 40px; }
